@@ -164,8 +164,7 @@ struct SlotPicker: View {
 
         // Track usage
         let actions = UserStateActions(context: context, userStates: userStates)
-        let _ = actions  // (kept for symmetry; recordShown handled inline below)
-        if let existing = userStates.first(where: { $0.quoteId == incomingQuote.id }) {
+        if let existing = actions.state(for: incomingQuote.id) {
             existing.timesShown += 1
             existing.lastShown = Date()
         } else {

@@ -1,15 +1,30 @@
 import Foundation
 import SwiftData
 
-/// Helpers that mutate per-quote user state through SwiftData.
+/// Helpers that read and mutate per-quote user state through SwiftData.
 /// Centralised so Library, Saved, and any future screen share the same logic.
+///
+/// Builds a quoteId → state index once on init, so every lookup is O(1).
+/// Create one instance per render and reuse it; don't rebuild it per row.
 @MainActor
 struct UserStateActions {
     let context: ModelContext
-    let userStates: [QuoteUserState]
+    private let byId: [String: QuoteUserState]
+
+    init(context: ModelContext, userStates: [QuoteUserState]) {
+        self.context = context
+        self.byId = Self.index(userStates)
+    }
+
+    /// quoteId → state. Tolerates duplicate rows (keeps the first) instead of trapping.
+    static func index(_ userStates: [QuoteUserState]) -> [String: QuoteUserState] {
+        Dictionary(userStates.map { ($0.quoteId, $0) }, uniquingKeysWith: { first, _ in first })
+    }
+
+    func state(for quoteId: String) -> QuoteUserState? { byId[quoteId] }
 
     private func findOrCreate(quoteId: String) -> QuoteUserState {
-        if let existing = userStates.first(where: { $0.quoteId == quoteId }) {
+        if let existing = byId[quoteId] {
             return existing
         }
         let new = QuoteUserState(quoteId: quoteId)
@@ -27,10 +42,10 @@ struct UserStateActions {
     }
 
     func isFavorite(quoteId: String) -> Bool {
-        userStates.first(where: { $0.quoteId == quoteId })?.isFavorite ?? false
+        byId[quoteId]?.isFavorite ?? false
     }
 
     func dateAdded(quoteId: String) -> Date? {
-        userStates.first(where: { $0.quoteId == quoteId })?.dateAdded
+        byId[quoteId]?.dateAdded
     }
 }

@@ -21,14 +21,6 @@ struct SavedScreen: View {
         UserStateActions(context: context, userStates: userStates)
     }
 
-    private var favoriteIds: Set<String> {
-        Set(userStates.filter(\.isFavorite).map(\.quoteId))
-    }
-
-    private var favoriteQuotes: [Quote] {
-        store.quotes.filter { favoriteIds.contains($0.id) }
-    }
-
     private var filters: Binding<LibraryFilters> {
         Binding(
             get: {
@@ -48,22 +40,18 @@ struct SavedScreen: View {
         )
     }
 
-    private var filteredQuotes: [Quote] {
-        applyFilters(
+    var body: some View {
+        // Computed once per render and passed down. Re-deriving these per row
+        // made the screen quadratic in the number of saved/seen quotes.
+        let actions = self.actions
+        let favoriteQuotes = store.quotes.filter { actions.isFavorite(quoteId: $0.id) }
+        let filteredQuotes = applyFilters(
             favoriteQuotes,
             filters: filters.wrappedValue,
             allQuotes: store.quotes,
             dateAddedLookup: { actions.dateAdded(quoteId: $0.id) }
         )
-    }
 
-    private var groupedByCategory: [(QuoteCategory, [Quote])] {
-        Dictionary(grouping: filteredQuotes, by: \.category)
-            .sorted { $0.key.rawValue < $1.key.rawValue }
-            .map { ($0.key, $0.value) }
-    }
-
-    var body: some View {
         VStack(spacing: 0) {
             header
             Divider()
@@ -80,15 +68,17 @@ struct SavedScreen: View {
                     } else if filteredQuotes.isEmpty {
                         noMatchState
                     } else if filters.wrappedValue.sort == .category {
-                        ForEach(groupedByCategory, id: \.0) { cat, items in
+                        ForEach(groupedByCategory(filteredQuotes), id: \.0) { cat, items in
                             CategorySectionHeader(category: cat)
                             ForEach(Array(items.enumerated()), id: \.element.id) { idx, quote in
-                                row(for: quote, isLast: idx == items.count - 1)
+                                row(for: quote, isLast: idx == items.count - 1,
+                                    in: filteredQuotes, actions: actions)
                             }
                         }
                     } else {
                         ForEach(Array(filteredQuotes.enumerated()), id: \.element.id) { idx, quote in
-                            row(for: quote, isLast: idx == filteredQuotes.count - 1)
+                            row(for: quote, isLast: idx == filteredQuotes.count - 1,
+                                in: filteredQuotes, actions: actions)
                         }
                     }
                 }
@@ -113,8 +103,14 @@ struct SavedScreen: View {
         }
     }
 
+    private func groupedByCategory(_ quotes: [Quote]) -> [(QuoteCategory, [Quote])] {
+        Dictionary(grouping: quotes, by: \.category)
+            .sorted { $0.key.rawValue < $1.key.rawValue }
+            .map { ($0.key, $0.value) }
+    }
+
     @ViewBuilder
-    private func row(for quote: Quote, isLast: Bool) -> some View {
+    private func row(for quote: Quote, isLast: Bool, in filteredQuotes: [Quote], actions: UserStateActions) -> some View {
         LibraryRow(
             quote: quote,
             isFavorite: true,

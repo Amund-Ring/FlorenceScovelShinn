@@ -8,17 +8,19 @@ import SwiftUI
 struct TodayController {
     let store: QuoteStore
     let context: ModelContext
-    let userStates: [QuoteUserState]
+    private let byId: [String: QuoteUserState]
+    /// Usage map for the weighted picker, built once per controller.
+    private let usage: [String: (timesShown: Int, lastShown: Date?)]
 
-    /// Build usage map for the weighted picker.
-    private var usage: [String: (timesShown: Int, lastShown: Date?)] {
-        Dictionary(uniqueKeysWithValues: userStates.map {
-            ($0.quoteId, ($0.timesShown, $0.lastShown))
-        })
+    init(store: QuoteStore, context: ModelContext, userStates: [QuoteUserState]) {
+        self.store = store
+        self.context = context
+        self.byId = UserStateActions.index(userStates)
+        self.usage = byId.mapValues { ($0.timesShown, $0.lastShown) }
     }
 
     private func userState(for quoteId: String) -> QuoteUserState {
-        if let existing = userStates.first(where: { $0.quoteId == quoteId }) {
+        if let existing = byId[quoteId] {
             return existing
         }
         let new = QuoteUserState(quoteId: quoteId)

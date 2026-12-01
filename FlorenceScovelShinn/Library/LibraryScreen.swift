@@ -39,18 +39,17 @@ struct LibraryScreen: View {
         )
     }
 
-    private var filteredQuotes: [Quote] {
-        applyFilters(store.quotes, filters: filters.wrappedValue, allQuotes: store.quotes)
-    }
-
-    private var groupedByCategory: [(QuoteCategory, [Quote])] {
-        let groups = Dictionary(grouping: filteredQuotes, by: \.category)
-        return groups
+    private func groupedByCategory(_ quotes: [Quote]) -> [(QuoteCategory, [Quote])] {
+        Dictionary(grouping: quotes, by: \.category)
             .sorted { $0.key.rawValue < $1.key.rawValue }
             .map { ($0.key, $0.value) }
     }
 
     var body: some View {
+        // Computed once per render and passed down, not re-derived per row.
+        let actions = self.actions
+        let filteredQuotes = applyFilters(store.quotes, filters: filters.wrappedValue, allQuotes: store.quotes)
+
         VStack(spacing: 0) {
             header
             Divider()
@@ -63,15 +62,15 @@ struct LibraryScreen: View {
             ScrollView {
                 LazyVStack(spacing: 0) {
                     if filters.wrappedValue.sort == .category {
-                        ForEach(groupedByCategory, id: \.0) { cat, items in
+                        ForEach(groupedByCategory(filteredQuotes), id: \.0) { cat, items in
                             CategorySectionHeader(category: cat)
                             ForEach(Array(items.enumerated()), id: \.element.id) { idx, quote in
-                                row(for: quote, isLast: idx == items.count - 1)
+                                row(for: quote, isLast: idx == items.count - 1, actions: actions)
                             }
                         }
                     } else {
                         ForEach(Array(filteredQuotes.enumerated()), id: \.element.id) { idx, quote in
-                            row(for: quote, isLast: idx == filteredQuotes.count - 1)
+                            row(for: quote, isLast: idx == filteredQuotes.count - 1, actions: actions)
                         }
                     }
 
@@ -90,7 +89,7 @@ struct LibraryScreen: View {
     }
 
     @ViewBuilder
-    private func row(for quote: Quote, isLast: Bool) -> some View {
+    private func row(for quote: Quote, isLast: Bool, actions: UserStateActions) -> some View {
         LibraryRow(
             quote: quote,
             isFavorite: actions.isFavorite(quoteId: quote.id),
