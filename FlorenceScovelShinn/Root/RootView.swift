@@ -1,6 +1,10 @@
+import Combine
+import CoreData
+import SwiftData
 import SwiftUI
 
 struct RootView: View {
+    @Environment(\.modelContext) private var modelContext
     @AppStorage("activeTab") private var activeTab: String = "today"
     @AppStorage("darkMode") private var darkModeOverride: String = "system"
 
@@ -20,6 +24,15 @@ struct RootView: View {
         }
         .preferredColorScheme(preferredScheme)
         .tint(.primary)
+        .task { QuoteUserStateDeduper.run(in: modelContext) }
+        // iCloud imports arrive in bursts; merge any duplicates they create.
+        .onReceive(
+            NotificationCenter.default
+                .publisher(for: .NSPersistentStoreRemoteChange)
+                .debounce(for: .seconds(1), scheduler: RunLoop.main)
+        ) { _ in
+            QuoteUserStateDeduper.run(in: modelContext)
+        }
     }
 
     private var preferredScheme: ColorScheme? {

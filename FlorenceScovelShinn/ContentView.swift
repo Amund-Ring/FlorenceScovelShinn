@@ -12,3 +12,4 @@ struct ContentView: View {
         .environment(QuoteStore())
         .modelContainer(for: QuoteUserState.self)
 }
+
