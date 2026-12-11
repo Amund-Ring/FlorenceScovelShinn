@@ -1,7 +1,8 @@
 import SwiftUI
 
 /// Full-screen swipeable quote viewer. Accessible from Today (3 slots)
-/// and Saved (filtered favorites). Loops infinitely; tap dots / chevrons / swipe to navigate.
+/// and Saved (filtered favorites). Loops infinitely; tap dots / chevrons /
+/// screen halves or swipe sideways to navigate. Pull down to dismiss.
 struct FocusMode: View {
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.dismiss) private var dismiss
@@ -16,6 +17,11 @@ struct FocusMode: View {
 
     @State private var dragOffset: CGFloat = 0
     @State private var transitioning: Bool = false
+    /// Vertical pull-down distance for the swipe-to-dismiss gesture.
+    @State private var dismissOffset: CGFloat = 0
+    /// Locked once a drag starts so a swipe is either horizontal (change card)
+    /// or vertical (dismiss), never both.
+    @State private var dragAxis: Axis?
 
     private var current: Quote { quotes[idx] }
     private var palette: CategoryPalette { CategoryColors.palette(for: current.category) }
@@ -33,17 +39,42 @@ struct FocusMode: View {
         return 21
     }
 
+    /// 0 at rest → 1 once the pull-down reaches the dismiss threshold.
+    private var dismissProgress: CGFloat {
+        min(max(dismissOffset / 300, 0), 1)
+    }
+
     var body: some View {
-        ZStack {
-            background.ignoresSafeArea()
-            VStack(spacing: 0) {
-                topBar
-                Spacer(minLength: 0)
-                content
-                Spacer(minLength: 0)
-                bottomBar
+        GeometryReader { geo in
+            ZStack {
+                // Corners round off while being pulled down, like a card lifting away.
+                RoundedRectangle(cornerRadius: dismissOffset > 0 ? 40 : 0, style: .continuous)
+                    .fill(background)
+                    .ignoresSafeArea()
+                VStack(spacing: 0) {
+                    topBar
+                    Spacer(minLength: 0)
+                    content
+                    Spacer(minLength: 0)
+                    bottomBar
+                }
+            }
+            .contentShape(Rectangle())
+            // Tap the left edge zone for the previous card, right edge zone for
+            // the next. Taps in the middle do nothing. Buttons and page dots
+            // handle their own taps first.
+            .onTapGesture { location in
+                let edgeZone = geo.size.width * 0.25
+                if location.x < edgeZone {
+                    go(to: idx - 1)
+                } else if location.x > geo.size.width - edgeZone {
+                    go(to: idx + 1)
+                }
             }
         }
+        .scaleEffect(1 - dismissProgress * 0.08)
+        .offset(y: dismissOffset)
+        .presentationBackground(.clear)
         .animation(.easeInOut(duration: 0.30), value: current.id)
         .gesture(swipeGesture)
     }
@@ -205,10 +236,34 @@ struct FocusMode: View {
     private var swipeGesture: some Gesture {
         DragGesture(minimumDistance: 10)
             .onChanged { value in
-                guard !transitioning else { return }
-                dragOffset = value.translation.width
+                let t = value.translation
+                if dragAxis == nil {
+                    dragAxis = abs(t.height) > abs(t.width) ? .vertical : .horizontal
+                }
+                switch dragAxis {
+                case .vertical:
+                    // Only pulling down dismisses; upward drags rubber-band.
+                    dismissOffset = t.height > 0 ? t.height : t.height * 0.1
+                default:
+                    guard !transitioning else { return }
+                    dragOffset = t.width
+                }
             }
             .onEnded { value in
+                let axis = dragAxis
+                dragAxis = nil
+                if axis == .vertical {
+                    let shouldDismiss = value.translation.height > 120
+                        || value.predictedEndTranslation.height > 300
+                    if shouldDismiss {
+                        dismiss()
+                    } else {
+                        withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) {
+                            dismissOffset = 0
+                        }
+                    }
+                    return
+                }
                 guard !transitioning else { return }
                 if abs(value.translation.width) > 60 {
                     if value.translation.width < 0 {
