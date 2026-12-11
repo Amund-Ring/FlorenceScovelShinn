@@ -49,6 +49,23 @@ struct TodayController {
         try? context.save()
     }
 
+    /// Replaces slots whose quote no longer exists in quotes.json (removed or
+    /// de-duplicated in an update). Without this they'd silently vanish, and a
+    /// locked one could never be refreshed. Returns true if anything changed.
+    func replaceMissing(_ state: inout TodayState) -> Bool {
+        let missing = state.slots.indices.filter { store.quote(id: state.slots[$0].id) == nil }
+        guard !missing.isEmpty else { return false }
+        var exclude = Set(state.slots.map(\.id))
+        for i in missing {
+            guard let q = store.pickQuote(excluding: exclude, usage: usage) else { continue }
+            state.slots[i] = TodaySlot(id: q.id, locked: false)
+            exclude.insert(q.id)
+            recordShown(q.id)
+        }
+        try? context.save()
+        return true
+    }
+
     func toggleLock(_ state: inout TodayState, at index: Int) {
         guard state.slots.indices.contains(index) else { return }
         state.slots[index].locked.toggle()

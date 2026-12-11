@@ -2751,16 +2751,6 @@
       "is_favorite": false
     },
     {
-      "id": "q276",
-      "quote": "Aladdin and His Wonderful Lamp is the out-picturing of the Word. Aladdin rubbed the lamp and all his desires came to pass. Your word is your lamp. Words and thoughts are a form of radioactivity and do not return void. A scientist has said that words are clothed in light. You are continually reaping the fruits of your words.",
-      "book_title": "The Secret Door to Success",
-      "chapter_title": "The Long Arm of God",
-      "category": "Mindset",
-      "times_shown": 0,
-      "last_shown": null,
-      "is_favorite": false
-    },
-    {
       "id": "q277",
       "quote": "Now is the appointed time. Today is the day of my amazing good fortune.",
       "book_title": "The Secret Door to Success",
@@ -2792,7 +2782,7 @@
     },
     {
       "id": "q280",
-      "quote": "I am divinely led.",
+      "quote": "I am divinely led, I follow the right fork in the road. God makes a way where there is no way.",
       "book_title": "The Secret Door to Success",
       "chapter_title": "The Fork in the Road",
       "category": "Faith",
@@ -2803,16 +2793,6 @@
     {
       "id": "q281",
       "quote": "I follow the right fork in the road.",
-      "book_title": "The Secret Door to Success",
-      "chapter_title": "The Fork in the Road",
-      "category": "Faith",
-      "times_shown": 0,
-      "last_shown": null,
-      "is_favorite": false
-    },
-    {
-      "id": "q282",
-      "quote": "God makes a way where there is no way.",
       "book_title": "The Secret Door to Success",
       "chapter_title": "The Fork in the Road",
       "category": "Faith",
@@ -3245,6 +3225,26 @@
       "quote": "If it's mine I can't lose it and if it isn't mine, I don't want it.",
       "book_title": "Your Word Is Your Wand",
       "chapter_title": "The Divine Design",
+      "category": "Faith",
+      "times_shown": 0,
+      "last_shown": null,
+      "is_favorite": false
+    },
+    {
+      "id": "q326",
+      "quote": "My supply comes from God and now appears like mushrooms overnight.",
+      "book_title": "The Power of the Spoken Word",
+      "chapter_title": "Be Strong; Fear Not",
+      "category": "Abundance",
+      "times_shown": 0,
+      "last_shown": null,
+      "is_favorite": false
+    },
+    {
+      "id": "q327",
+      "quote": "I only desire that which Infinite Intelligence desires through me. I claim that which is mine by Divine right, and under Grace in a Perfect Way!",
+      "book_title": "The Power of the Spoken Word",
+      "chapter_title": "Be Strong; Fear Not",
       "category": "Faith",
       "times_shown": 0,
       "last_shown": null,

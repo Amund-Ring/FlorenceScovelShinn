@@ -202,7 +202,7 @@ My recommendation: **#1 (Warm & encouraging)**. It opens the door to both audien
 >
 > A pioneer of New Thought, Shinn taught that the spoken word has creative power and that manifestation begins with affirmation. Her four books — *The Game of Life and How to Play It*, *Your Word Is Your Wand*, *The Secret Door to Success*, and *The Power of the Spoken Word* — have guided seekers for nearly a century.
 >
-> Her writing is rich with quotes worth living with. But her books are dense, and choosing which few to focus on each day can feel overwhelming. This app gathers more than 300 of them from her four books and surfaces a few at a time.
+> Her writing is rich with quotes worth living with. But her books are dense, and choosing which few quotes to focus on each day can feel overwhelming. This app gathers more than 300 of them from her four books and surfaces a few at a time.
 >
 > **How you'll use it**
 >
@@ -231,7 +231,7 @@ ABOUT FLORENCE SCOVEL SHINN
 
 A pioneer of New Thought, Shinn taught that the spoken word has creative power and that manifestation begins with affirmation. Her four published books have guided seekers for nearly a century: The Game of Life and How to Play It, Your Word Is Your Wand, The Secret Door to Success, and The Power of the Spoken Word.
 
-Her writing is rich with quotes worth living with. But her books are dense, and choosing which few to focus on each day can feel overwhelming. This app gathers more than 300 of them from her four books and surfaces a few at a time.
+Her writing is rich with quotes worth living with. But her books are dense, and choosing which few quotes to focus on each day can feel overwhelming. This app gathers more than 300 of them from her four books and surfaces a few at a time.
 
 HOW YOU'LL USE IT
 

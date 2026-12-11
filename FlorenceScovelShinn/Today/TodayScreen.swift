@@ -216,9 +216,12 @@ struct TodayScreen: View {
 
     private func bootstrap() {
         var s = currentState
-        guard s.isEmpty else { return }
-        controller.bootstrapIfNeeded(&s)
-        save(s)
+        if s.isEmpty {
+            controller.bootstrapIfNeeded(&s)
+            save(s)
+        } else if controller.replaceMissing(&s) {
+            save(s)
+        }
     }
 
     // MARK: - Dark mode
