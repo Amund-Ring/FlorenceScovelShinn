@@ -80,7 +80,6 @@ struct LibraryScreen: View {
                 }
                 .padding(.leading, 18)
                 .padding(.trailing, 16)
-                .readableWidth()
             }
         }
         .background(AppTheme.background(colorScheme).ignoresSafeArea())
@@ -125,7 +124,6 @@ struct LibraryScreen: View {
         .padding(.horizontal, 20)
         .padding(.top, 12)
         .padding(.bottom, 14)
-        .readableWidth()
     }
 
     private var emptyState: some View {

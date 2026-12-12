@@ -44,7 +44,6 @@ struct TodayScreen: View {
                 .padding(.horizontal, 16)
                 .padding(.top, 18)
                 .padding(.bottom, 24)
-                .readableWidth()
             }
         }
         .background(AppTheme.background(colorScheme).ignoresSafeArea())
@@ -79,7 +78,6 @@ struct TodayScreen: View {
         .padding(.horizontal, 20)
         .padding(.top, 12)
         .padding(.bottom, 14)
-        .readableWidth()
     }
 
     private var appearanceIcon: String {

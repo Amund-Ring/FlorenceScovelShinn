@@ -37,7 +37,6 @@ struct FilterControls: View {
                 }
             }
         }
-        .readableWidth()
         .background(AppTheme.background(colorScheme))
         .overlay(alignment: .bottom) {
             Rectangle()

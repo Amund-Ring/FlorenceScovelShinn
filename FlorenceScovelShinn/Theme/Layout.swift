@@ -1,17 +1,14 @@
 import SwiftUI
 
 enum Layout {
-    /// Widest the lists and cards get. On iPad the window can be much wider,
-    /// but longer lines get tiring to read, so content centers beyond this.
-    static let readableWidth: CGFloat = 760
-
-    /// Narrower column for Focus mode's large centered text.
+    /// Column for Focus mode's large centered text. Lists and cards use the
+    /// full window width; users can make the window narrower on iPad.
     static let focusWidth: CGFloat = 640
 }
 
 extension View {
     /// Fills the available width up to `maxWidth`, centered in anything wider.
-    func readableWidth(_ maxWidth: CGFloat = Layout.readableWidth) -> some View {
+    func readableWidth(_ maxWidth: CGFloat) -> some View {
         frame(maxWidth: maxWidth)
             .frame(maxWidth: .infinity)
     }
