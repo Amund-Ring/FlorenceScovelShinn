@@ -13,6 +13,17 @@ clear the product deserved a native experience.
 
 ![App Store preview — Today, Focus, Library, and Saved screens](docs/app-store-preview.png)
 
+**On iPad** (version 1.1), the layout adapts to any window size, from full
+screen to a small resizable window:
+
+<p>
+  <a href="docs/ipad-screenshots/1-today.png"><img src="docs/ipad-screenshots/1-today.png" width="19%" alt="iPad — Today"></a>
+  <a href="docs/ipad-screenshots/2-focus.png"><img src="docs/ipad-screenshots/2-focus.png" width="19%" alt="iPad — Focus mode"></a>
+  <a href="docs/ipad-screenshots/3-library.png"><img src="docs/ipad-screenshots/3-library.png" width="19%" alt="iPad — Library with filters"></a>
+  <a href="docs/ipad-screenshots/4-saved.png"><img src="docs/ipad-screenshots/4-saved.png" width="19%" alt="iPad — Saved"></a>
+  <a href="docs/ipad-screenshots/5-today-dark.png"><img src="docs/ipad-screenshots/5-today-dark.png" width="19%" alt="iPad — Today in dark mode"></a>
+</p>
+
 ---
 
 ## Why this project exists
