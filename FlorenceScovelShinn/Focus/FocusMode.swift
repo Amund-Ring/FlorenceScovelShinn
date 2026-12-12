@@ -7,13 +7,29 @@ struct FocusMode: View {
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.dismiss) private var dismiss
 
-    let quotes: [Quote]
-    @State var idx: Int
+    /// Snapshot of the quotes this view was opened with. Callers like Saved
+    /// pass a live list that shrinks when a quote is unfavorited; reading that
+    /// directly let `idx` point past the end and crashed. The snapshot keeps
+    /// the card on screen (heart off) so it can be re-favorited.
+    @State private var quotes: [Quote]
+    @State private var idx: Int
 
     /// Lookup if a quote id is currently favorited. Recomputed every render
     /// so the heart icon stays in sync with SwiftData.
     var isFavorite: (String) -> Bool = { _ in false }
     var onToggleFavorite: (String) -> Void = { _ in }
+
+    init(
+        quotes: [Quote],
+        idx: Int,
+        isFavorite: @escaping (String) -> Bool = { _ in false },
+        onToggleFavorite: @escaping (String) -> Void = { _ in }
+    ) {
+        _quotes = State(initialValue: quotes)
+        _idx = State(initialValue: quotes.indices.contains(idx) ? idx : 0)
+        self.isFavorite = isFavorite
+        self.onToggleFavorite = onToggleFavorite
+    }
 
     @State private var dragOffset: CGFloat = 0
     @State private var transitioning: Bool = false
