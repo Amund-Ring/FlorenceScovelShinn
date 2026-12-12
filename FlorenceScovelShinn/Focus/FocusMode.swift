@@ -6,6 +6,7 @@ import SwiftUI
 struct FocusMode: View {
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.horizontalSizeClass) private var sizeClass
 
     /// Snapshot of the quotes this view was opened with. Callers like Saved
     /// pass a live list that shrinks when a quote is unfavorited; reading that
@@ -46,13 +47,16 @@ struct FocusMode: View {
         colorScheme == .dark ? AppTheme.nightCard : palette.background
     }
 
-    /// Match the PWA's scaling: longer quotes get smaller text.
+    /// Match the PWA's scaling: longer quotes get smaller text. Wide windows
+    /// (iPad) scale everything up so it doesn't look lost on the big screen.
     private var quoteFontSize: CGFloat {
         let len = current.quote.count
-        if len > 220 { return 17.5 }
-        if len > 150 { return 18.5 }
-        if len > 100 { return 20.5 }
-        return 21
+        let base: CGFloat
+        if len > 220 { base = 17.5 }
+        else if len > 150 { base = 18.5 }
+        else if len > 100 { base = 20.5 }
+        else { base = 21 }
+        return sizeClass == .regular ? base * 1.35 : base
     }
 
     /// 0 at rest → 1 once the pull-down reaches the dismiss threshold.
@@ -100,6 +104,7 @@ struct FocusMode: View {
     private var topBar: some View {
         HStack {
             iconButton(systemImage: "xmark") { dismiss() }
+                .clearOfWindowControls()
             Spacer()
             iconButton(
                 systemImage: isFavorite(current.id) ? "heart.fill" : "heart",
@@ -157,6 +162,7 @@ struct FocusMode: View {
         }
         .padding(.horizontal, 30)
         .padding(.vertical, 24)
+        .readableWidth(Layout.focusWidth)
         .opacity(transitioning ? 0 : 1)
         .offset(x: dragOffset * 0.4)
         .id(current.id)

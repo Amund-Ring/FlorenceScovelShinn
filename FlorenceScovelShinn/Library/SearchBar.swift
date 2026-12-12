@@ -39,6 +39,7 @@ struct SearchBar: View {
         )
         .padding(.horizontal, 16)
         .padding(.vertical, 8)
+        .readableWidth()
         .overlay(alignment: .bottom) {
             Rectangle()
                 .fill(AppTheme.border(colorScheme))

@@ -44,6 +44,7 @@ struct TodayScreen: View {
                 .padding(.horizontal, 16)
                 .padding(.top, 18)
                 .padding(.bottom, 24)
+                .readableWidth()
             }
         }
         .background(AppTheme.background(colorScheme).ignoresSafeArea())
@@ -69,6 +70,7 @@ struct TodayScreen: View {
             Text("Today")
                 .font(AppFont.serif(29))
                 .foregroundStyle(.primary)
+                .clearOfWindowControls()
             Spacer()
             SquareIconButton(systemImage: appearanceIcon, size: 34) {
                 cycleAppearance()
@@ -77,6 +79,7 @@ struct TodayScreen: View {
         .padding(.horizontal, 20)
         .padding(.top, 12)
         .padding(.bottom, 14)
+        .readableWidth()
     }
 
     private var appearanceIcon: String {
