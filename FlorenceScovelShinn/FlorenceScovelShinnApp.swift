@@ -1,5 +1,6 @@
 import SwiftUI
 import SwiftData
+import os
 
 @main
 struct FlorenceScovelShinnApp: App {
@@ -14,16 +15,29 @@ struct FlorenceScovelShinnApp: App {
     }
 
     /// Syncs favorites and view history to the user's private iCloud database.
-    /// Falls back to local-only storage if CloudKit can't be set up, so the app
-    /// still launches (e.g. a build without the iCloud entitlement).
+    /// Each step falls back to something simpler so the app always launches:
+    /// iCloud → on-device only → in-memory (nothing saved this session).
     private let container: ModelContainer = {
-        let cloud = ModelConfiguration(
-            cloudKitDatabase: .private("iCloud.com.amundring.florencescovelshinn")
-        )
-        if let container = try? ModelContainer(for: QuoteUserState.self, configurations: cloud) {
-            return container
+        let log = Logger(subsystem: "com.amundring.florencescovelshinn", category: "storage")
+
+        do {
+            let cloud = ModelConfiguration(
+                cloudKitDatabase: .private("iCloud.com.amundring.florencescovelshinn")
+            )
+            return try ModelContainer(for: QuoteUserState.self, configurations: cloud)
+        } catch {
+            log.error("iCloud store failed, using on-device store: \(error, privacy: .public)")
         }
-        let local = ModelConfiguration(cloudKitDatabase: .none)
-        return try! ModelContainer(for: QuoteUserState.self, configurations: local)
+
+        do {
+            let local = ModelConfiguration(cloudKitDatabase: .none)
+            return try ModelContainer(for: QuoteUserState.self, configurations: local)
+        } catch {
+            log.error("On-device store failed, using in-memory store: \(error, privacy: .public)")
+        }
+
+        // An in-memory store has no file or account to fail on.
+        let memory = ModelConfiguration(isStoredInMemoryOnly: true, cloudKitDatabase: .none)
+        return try! ModelContainer(for: QuoteUserState.self, configurations: memory)
     }()
 }
