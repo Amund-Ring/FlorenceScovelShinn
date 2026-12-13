@@ -12,12 +12,11 @@ for name in ["Roboto-Regular.ttf", "Roboto-Medium.ttf"] {
 }
 
 let shots: [(file: String, title: String, subtitle: String)] = [
-    ("1-today-open.png", "Affirm Daily", "Three quotes each day"),
+    ("1-today-closed.png", "Affirm Daily", "Three quotes each day"),
     ("2-focus-open.png", "Stay Focused", "Full-screen quote reading"),
-    ("3-library-open.png", "Browse Easily", "Two columns, one on each screen"),
+    ("3-library-closed.png", "Browse Easily", "Search and filter 300+ quotes"),
     ("4-saved-open.png", "Save Favorites", "Grow your quote collection"),
-    ("5-today-dark-open.png", "Switch Themes", "Light and dark modes"),
-    ("6-today-closed.png", "Open or Closed", "Made for both screens"),
+    ("5-today-dark-closed.png", "Switch Themes", "Light and dark modes"),
 ]
 
 func hex(_ v: UInt32, _ a: CGFloat = 1) -> NSColor {

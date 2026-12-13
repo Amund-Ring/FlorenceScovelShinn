@@ -11,11 +11,12 @@ for name in ["Roboto-Regular.ttf", "Roboto-Medium.ttf"] {
     CTFontManagerRegisterFontsForURL(URL(fileURLWithPath: "\(fontsDir)/\(name)") as CFURL, .process, nil)
 }
 
-let shots: [(file: String, title: String, subtitle: String)] = [
-    ("1-today.png", "Affirm Daily", "Today's quotes on your wrist"),
-    ("2-saved.png", "Save Favorites", "Synced with your iPhone"),
-    ("3-love.png", "Always With You", "Reads without your iPhone"),
-    ("4-smart-stack.png", "Daily Quote", "Right in your Smart Stack"),
+// One caption line only: a subtitle is too much text at this size.
+let shots: [(file: String, title: String)] = [
+    ("1-today.png", "Affirm Daily"),
+    ("2-saved.png", "Save Favorites"),
+    ("3-love.png", "Always With You"),
+    ("4-smart-stack.png", "Daily Quote"),
 ]
 
 func hex(_ v: UInt32, _ a: CGFloat = 1) -> NSColor {
@@ -58,11 +59,10 @@ for shot in shots {
         let top = baseline - f.ascender
         str.draw(in: NSRect(x: 0, y: top, width: W, height: f.ascender - f.descender + 4))
     }
-    drawLine(shot.title, font: "Roboto-Regular", size: 36, baseline: 46)
-    drawLine(shot.subtitle, font: "Roboto-Medium", size: 21, baseline: 76)
+    drawLine(shot.title, font: "Roboto-Regular", size: 36, baseline: 50)
 
     // Watch case, sized to keep the screenshot's aspect ratio
-    let deviceTop: CGFloat = 98, deviceBottom = H - 26
+    let deviceTop: CGFloat = 76, deviceBottom = H - 24
     let DH = deviceBottom - deviceTop
     let b: CGFloat = 13                              // black glass border around the display
     let sh = DH - 2 * b, sw = sh * aspect
