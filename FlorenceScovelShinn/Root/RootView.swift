@@ -7,6 +7,8 @@ struct RootView: View {
     @Environment(\.modelContext) private var modelContext
     @AppStorage("activeTab") private var activeTab: String = "today"
     @AppStorage("darkMode") private var darkModeOverride: String = "system"
+    @State private var windowWidth: CGFloat = 0
+    @State private var cornerClearance: CGFloat = 0
 
     var body: some View {
         TabView(selection: $activeTab) {
@@ -22,6 +24,14 @@ struct RootView: View {
                 .tag("saved")
                 .tabItem { Label("Saved", systemImage: activeTab == "saved" ? "star.fill" : "star") }
         }
+        .environment(\.windowWidth, windowWidth)
+        .environment(\.screenCornerClearance, cornerClearance)
+        .onGeometryChange(for: CGFloat.self) { proxy in
+            proxy.size.width + proxy.safeAreaInsets.leading + proxy.safeAreaInsets.trailing
+        } action: { windowWidth = $0 }
+        .onGeometryChange(for: CGFloat.self) { proxy in
+            Layout.screenCornerClearance(for: proxy.safeAreaInsets)
+        } action: { cornerClearance = $0 }
         .preferredColorScheme(preferredScheme)
         .tint(.primary)
         .task { QuoteUserStateDeduper.run(in: modelContext) }

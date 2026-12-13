@@ -15,6 +15,8 @@ struct LibraryScreen: View {
     @State private var showSearch: Bool = false
     @State private var showControls: Bool = false
     @State private var slotPickerQuote: Quote? = nil
+    @State private var listFrame: CGRect = .zero
+    @Environment(\.windowWidth) private var windowWidth
 
     private var actions: UserStateActions {
         UserStateActions(context: context, userStates: userStates)
@@ -50,6 +52,8 @@ struct LibraryScreen: View {
         let actions = self.actions
         let filteredQuotes = applyFilters(store.quotes, filters: filters.wrappedValue, allQuotes: store.quotes)
 
+        let split = ColumnSplit.make(container: listFrame, windowWidth: windowWidth)
+
         VStack(spacing: 0) {
             header
             Divider()
@@ -64,13 +68,13 @@ struct LibraryScreen: View {
                     if filters.wrappedValue.sort == .category {
                         ForEach(groupedByCategory(filteredQuotes), id: \.0) { cat, items in
                             CategorySectionHeader(category: cat)
-                            ForEach(Array(items.enumerated()), id: \.element.id) { idx, quote in
-                                row(for: quote, isLast: idx == items.count - 1, actions: actions)
+                            QuoteRows(quotes: items, split: split) { quote, isLast in
+                                row(for: quote, isLast: isLast, actions: actions)
                             }
                         }
                     } else {
-                        ForEach(Array(filteredQuotes.enumerated()), id: \.element.id) { idx, quote in
-                            row(for: quote, isLast: idx == filteredQuotes.count - 1, actions: actions)
+                        QuoteRows(quotes: filteredQuotes, split: split) { quote, isLast in
+                            row(for: quote, isLast: isLast, actions: actions)
                         }
                     }
 
@@ -78,6 +82,7 @@ struct LibraryScreen: View {
                         emptyState
                     }
                 }
+                .reportWindowFrame($listFrame)
                 .padding(.leading, 18)
                 .padding(.trailing, 16)
             }

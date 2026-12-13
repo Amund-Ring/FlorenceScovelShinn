@@ -15,6 +15,8 @@ struct SavedScreen: View {
     @State private var showSearch: Bool = false
     @State private var showControls: Bool = false
     @State private var slotPickerQuote: Quote? = nil
+    @State private var listFrame: CGRect = .zero
+    @Environment(\.windowWidth) private var windowWidth
     @State private var focusStartIndex: Int? = nil
 
     private var actions: UserStateActions {
@@ -52,6 +54,8 @@ struct SavedScreen: View {
             dateAddedLookup: { actions.dateAdded(quoteId: $0.id) }
         )
 
+        let split = ColumnSplit.make(container: listFrame, windowWidth: windowWidth)
+
         VStack(spacing: 0) {
             header
             Divider()
@@ -70,18 +74,19 @@ struct SavedScreen: View {
                     } else if filters.wrappedValue.sort == .category {
                         ForEach(groupedByCategory(filteredQuotes), id: \.0) { cat, items in
                             CategorySectionHeader(category: cat)
-                            ForEach(Array(items.enumerated()), id: \.element.id) { idx, quote in
-                                row(for: quote, isLast: idx == items.count - 1,
+                            QuoteRows(quotes: items, split: split) { quote, isLast in
+                                row(for: quote, isLast: isLast,
                                     in: filteredQuotes, actions: actions)
                             }
                         }
                     } else {
-                        ForEach(Array(filteredQuotes.enumerated()), id: \.element.id) { idx, quote in
-                            row(for: quote, isLast: idx == filteredQuotes.count - 1,
+                        QuoteRows(quotes: filteredQuotes, split: split) { quote, isLast in
+                            row(for: quote, isLast: isLast,
                                 in: filteredQuotes, actions: actions)
                         }
                     }
                 }
+                .reportWindowFrame($listFrame)
                 .padding(.leading, 18)
                 .padding(.trailing, 16)
             }

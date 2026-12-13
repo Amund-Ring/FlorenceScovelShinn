@@ -41,6 +41,7 @@ struct TodayScreen: View {
                     newSetButton
                         .padding(.top, 6)
                 }
+                .readableWidth(Layout.cardWidth)
                 .padding(.horizontal, 16)
                 .padding(.top, 18)
                 .padding(.bottom, 24)
