@@ -7,6 +7,8 @@ struct RootView: View {
     @Environment(\.modelContext) private var modelContext
     @AppStorage("activeTab") private var activeTab: String = "today"
     @AppStorage("darkMode") private var darkModeOverride: String = "system"
+    @AppStorage("todayStateJSON") private var todayStateJSON: String = ""
+    @Query(filter: #Predicate<QuoteUserState> { $0.isFavorite }) private var favorites: [QuoteUserState]
     @State private var windowWidth: CGFloat = 0
     @State private var cornerClearance: CGFloat = 0
 
@@ -35,6 +37,9 @@ struct RootView: View {
         .preferredColorScheme(preferredScheme)
         .tint(.primary)
         .task { QuoteUserStateDeduper.run(in: modelContext) }
+        // Keep the Apple Watch app showing the same Today set and hearts.
+        .onChange(of: todayStateJSON) { PhoneSync.shared.pushCurrentState() }
+        .onChange(of: favorites.map(\.quoteId)) { PhoneSync.shared.pushCurrentState() }
         // iCloud imports arrive in bursts; merge any duplicates they create.
         .onReceive(
             NotificationCenter.default

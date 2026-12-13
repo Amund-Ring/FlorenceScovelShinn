@@ -6,6 +6,12 @@ import os
 struct FlorenceScovelShinnApp: App {
     @State private var quoteStore = QuoteStore()
 
+    init() {
+        // Started here, not in a view, so heart taps queued on the watch are
+        // applied even when iOS launches the app in the background.
+        PhoneSync.shared.start(container: container)
+    }
+
     var body: some Scene {
         WindowGroup {
             ContentView()

@@ -6,8 +6,70 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		A1F0C0DE0000000000000011 /* FlorenceWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = A1F0C0DE0000000000000001 /* FlorenceWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		A1F0C0DE0000000000000012 /* FlorenceWatchWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A1F0C0DE0000000000000002 /* FlorenceWatchWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		A1F0C0DE0000000000000013 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 67730F1A2FB75371006FE7F6 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A1F0C0DE0000000000000007;
+			remoteInfo = FlorenceWatch;
+		};
+		A1F0C0DE0000000000000015 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 67730F1A2FB75371006FE7F6 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A1F0C0DE0000000000000008;
+			remoteInfo = FlorenceWatchWidget;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		A1F0C0DE000000000000000F /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				A1F0C0DE0000000000000011 /* FlorenceWatch.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A1F0C0DE0000000000000010 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				A1F0C0DE0000000000000012 /* FlorenceWatchWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		A1F0C0DE0000000000000014 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A1F0C0DE0000000000000007 /* FlorenceWatch */;
+			targetProxy = A1F0C0DE0000000000000013 /* PBXContainerItemProxy */;
+		};
+		A1F0C0DE0000000000000016 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A1F0C0DE0000000000000008 /* FlorenceWatchWidget */;
+			targetProxy = A1F0C0DE0000000000000015 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
 /* Begin PBXFileReference section */
 		67730F222FB75371006FE7F6 /* FlorenceScovelShinn.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FlorenceScovelShinn.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A1F0C0DE0000000000000001 /* FlorenceWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FlorenceWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A1F0C0DE0000000000000002 /* FlorenceWatchWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = FlorenceWatchWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -17,6 +79,13 @@
 				Info.plist,
 			);
 			target = 67730F212FB75371006FE7F6 /* FlorenceScovelShinn */;
+		};
+		A1F0C0DE0000000000000006 /* Exceptions for "FlorenceWatchWidget" folder in "FlorenceWatchWidget" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = A1F0C0DE0000000000000008 /* FlorenceWatchWidget */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
@@ -29,10 +98,42 @@
 			path = FlorenceScovelShinn;
 			sourceTree = "<group>";
 		};
+		A1F0C0DE0000000000000003 /* Shared */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		A1F0C0DE0000000000000004 /* FlorenceWatch */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = FlorenceWatch;
+			sourceTree = "<group>";
+		};
+		A1F0C0DE0000000000000005 /* FlorenceWatchWidget */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				A1F0C0DE0000000000000006 /* Exceptions for "FlorenceWatchWidget" folder in "FlorenceWatchWidget" target */,
+			);
+			path = FlorenceWatchWidget;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		67730F1F2FB75371006FE7F6 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A1F0C0DE000000000000000A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A1F0C0DE000000000000000D /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -46,6 +147,9 @@
 			isa = PBXGroup;
 			children = (
 				67730F242FB75371006FE7F6 /* FlorenceScovelShinn */,
+				A1F0C0DE0000000000000003 /* Shared */,
+				A1F0C0DE0000000000000004 /* FlorenceWatch */,
+				A1F0C0DE0000000000000005 /* FlorenceWatchWidget */,
 				67730F232FB75371006FE7F6 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -54,6 +158,8 @@
 			isa = PBXGroup;
 			children = (
 				67730F222FB75371006FE7F6 /* FlorenceScovelShinn.app */,
+				A1F0C0DE0000000000000001 /* FlorenceWatch.app */,
+				A1F0C0DE0000000000000002 /* FlorenceWatchWidget.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -68,13 +174,16 @@
 				67730F1E2FB75371006FE7F6 /* Sources */,
 				67730F1F2FB75371006FE7F6 /* Frameworks */,
 				67730F202FB75371006FE7F6 /* Resources */,
+				A1F0C0DE000000000000000F /* Embed Watch Content */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				A1F0C0DE0000000000000014 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				67730F242FB75371006FE7F6 /* FlorenceScovelShinn */,
+				A1F0C0DE0000000000000003 /* Shared */,
 			);
 			name = FlorenceScovelShinn;
 			packageProductDependencies = (
@@ -82,6 +191,54 @@
 			productName = FlorenceScovelShinn;
 			productReference = 67730F222FB75371006FE7F6 /* FlorenceScovelShinn.app */;
 			productType = "com.apple.product-type.application";
+		};
+		A1F0C0DE0000000000000007 /* FlorenceWatch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A1F0C0DE0000000000000019 /* Build configuration list for PBXNativeTarget "FlorenceWatch" */;
+			buildPhases = (
+				A1F0C0DE0000000000000009 /* Sources */,
+				A1F0C0DE000000000000000A /* Frameworks */,
+				A1F0C0DE000000000000000B /* Resources */,
+				A1F0C0DE0000000000000010 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A1F0C0DE0000000000000016 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				A1F0C0DE0000000000000004 /* FlorenceWatch */,
+				A1F0C0DE0000000000000003 /* Shared */,
+			);
+			name = FlorenceWatch;
+			packageProductDependencies = (
+			);
+			productName = FlorenceWatch;
+			productReference = A1F0C0DE0000000000000001 /* FlorenceWatch.app */;
+			productType = "com.apple.product-type.application";
+		};
+		A1F0C0DE0000000000000008 /* FlorenceWatchWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A1F0C0DE000000000000001C /* Build configuration list for PBXNativeTarget "FlorenceWatchWidget" */;
+			buildPhases = (
+				A1F0C0DE000000000000000C /* Sources */,
+				A1F0C0DE000000000000000D /* Frameworks */,
+				A1F0C0DE000000000000000E /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				A1F0C0DE0000000000000005 /* FlorenceWatchWidget */,
+				A1F0C0DE0000000000000003 /* Shared */,
+			);
+			name = FlorenceWatchWidget;
+			packageProductDependencies = (
+			);
+			productName = FlorenceWatchWidget;
+			productReference = A1F0C0DE0000000000000002 /* FlorenceWatchWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -95,6 +252,12 @@
 				TargetAttributes = {
 					67730F212FB75371006FE7F6 = {
 						CreatedOnToolsVersion = 26.5;
+					};
+					A1F0C0DE0000000000000007 = {
+						CreatedOnToolsVersion = 27.2;
+					};
+					A1F0C0DE0000000000000008 = {
+						CreatedOnToolsVersion = 27.2;
 					};
 				};
 			};
@@ -113,6 +276,8 @@
 			projectRoot = "";
 			targets = (
 				67730F212FB75371006FE7F6 /* FlorenceScovelShinn */,
+				A1F0C0DE0000000000000007 /* FlorenceWatch */,
+				A1F0C0DE0000000000000008 /* FlorenceWatchWidget */,
 			);
 		};
 /* End PBXProject section */
@@ -125,10 +290,38 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		A1F0C0DE000000000000000B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A1F0C0DE000000000000000E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		67730F1E2FB75371006FE7F6 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A1F0C0DE0000000000000009 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A1F0C0DE000000000000000C /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -360,6 +553,140 @@
 			};
 			name = Release;
 		};
+		A1F0C0DE0000000000000017 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.amundring.florencescovelshinn;
+				INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = NO;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.amundring.florencescovelshinn.watchkitapp;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 5;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = T6KZE4JTMY;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Florence;
+				MARKETING_VERSION = 1.1;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Debug;
+		};
+		A1F0C0DE0000000000000018 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.amundring.florencescovelshinn;
+				INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = NO;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.amundring.florencescovelshinn.watchkitapp;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 5;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = T6KZE4JTMY;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Florence;
+				MARKETING_VERSION = 1.1;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Release;
+		};
+		A1F0C0DE000000000000001A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				INFOPLIST_FILE = FlorenceWatchWidget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.amundring.florencescovelshinn.watchkitapp.widget;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 5;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = T6KZE4JTMY;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Florence;
+				MARKETING_VERSION = 1.1;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Debug;
+		};
+		A1F0C0DE000000000000001B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				INFOPLIST_FILE = FlorenceWatchWidget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.amundring.florencescovelshinn.watchkitapp.widget;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 5;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = T6KZE4JTMY;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Florence;
+				MARKETING_VERSION = 1.1;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -377,6 +704,24 @@
 			buildConfigurations = (
 				67730F2E2FB75373006FE7F6 /* Debug */,
 				67730F2F2FB75373006FE7F6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A1F0C0DE0000000000000019 /* Build configuration list for PBXNativeTarget "FlorenceWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A1F0C0DE0000000000000017 /* Debug */,
+				A1F0C0DE0000000000000018 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A1F0C0DE000000000000001C /* Build configuration list for PBXNativeTarget "FlorenceWatchWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A1F0C0DE000000000000001A /* Debug */,
+				A1F0C0DE000000000000001B /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
