@@ -39,6 +39,12 @@ struct UserStateActions {
             state.dateAdded = Date()
         }
         try? context.save()
+        if state.isFavorite {
+            let total = (try? context.fetchCount(
+                FetchDescriptor<QuoteUserState>(predicate: #Predicate { $0.isFavorite })
+            )) ?? 0
+            ReviewPrompt.shared.noteFavoriteAdded(totalFavorites: total)
+        }
     }
 
     func isFavorite(quoteId: String) -> Bool {

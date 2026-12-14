@@ -1,10 +1,13 @@
 import Combine
 import CoreData
+import StoreKit
 import SwiftData
 import SwiftUI
 
 struct RootView: View {
     @Environment(\.modelContext) private var modelContext
+    @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.requestReview) private var requestReview
     @AppStorage("activeTab") private var activeTab: String = "today"
     @AppStorage("darkMode") private var darkModeOverride: String = "system"
     @AppStorage("todayStateJSON") private var todayStateJSON: String = ""
@@ -37,6 +40,17 @@ struct RootView: View {
         .preferredColorScheme(preferredScheme)
         .tint(.primary)
         .task { QuoteUserStateDeduper.run(in: modelContext) }
+        // Count days of use, and show the rating sheet when ReviewPrompt says so.
+        .onChange(of: scenePhase, initial: true) { _, phase in
+            if phase == .active { ReviewPrompt.shared.noteAppActive() }
+        }
+        .onChange(of: ReviewPrompt.shared.askToken) {
+            Task {
+                // Let the heart animation finish before the sheet appears.
+                try? await Task.sleep(for: .seconds(1.5))
+                requestReview()
+            }
+        }
         // Keep the Apple Watch app showing the same Today set and hearts.
         .onChange(of: todayStateJSON) { PhoneSync.shared.pushCurrentState() }
         .onChange(of: favorites.map(\.quoteId)) { PhoneSync.shared.pushCurrentState() }
