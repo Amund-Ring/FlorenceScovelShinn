@@ -11,7 +11,7 @@ Built solo in SwiftUI with SwiftData. Ported from a PWA I built first
 ([source](https://github.com/Amund-Ring/Florence-Scovel-Shinn)) once it was
 clear the product deserved a native experience.
 
-![App Store preview — Today, Focus, Library, and Saved screens](docs/app-store-preview.png)
+![App Store preview — Today, Focus, Library, Saved, and dark mode screens](docs/app-store-preview.png)
 
 **On iPad** (version 1.1), the layout adapts to any window size, from full
 screen to a small resizable window:
@@ -22,6 +22,29 @@ screen to a small resizable window:
   <a href="docs/ipad-screenshots/3-library.png"><img src="docs/ipad-screenshots/3-library.png" width="19%" alt="iPad — Library with filters"></a>
   <a href="docs/ipad-screenshots/4-saved.png"><img src="docs/ipad-screenshots/4-saved.png" width="19%" alt="iPad — Saved"></a>
   <a href="docs/ipad-screenshots/5-today-dark.png"><img src="docs/ipad-screenshots/5-today-dark.png" width="19%" alt="iPad — Today in dark mode"></a>
+</p>
+
+**On iPhone Duo** (version 1.1), the app works on both screens: the compact
+cover screen when closed, and the large inner screen when open, where lists
+reflow into two columns:
+
+<p>
+  <a href="docs/duo-screenshots/1-today-closed.png"><img src="docs/duo-screenshots/1-today-closed.png" width="13.2%" alt="iPhone Duo closed — Today"></a>
+  <a href="docs/duo-screenshots/2-focus-open.png"><img src="docs/duo-screenshots/2-focus-open.png" width="27.3%" alt="iPhone Duo open — Focus mode"></a>
+  <a href="docs/duo-screenshots/3-library-closed.png"><img src="docs/duo-screenshots/3-library-closed.png" width="13.2%" alt="iPhone Duo closed — Library"></a>
+  <a href="docs/duo-screenshots/4-saved-open.png"><img src="docs/duo-screenshots/4-saved-open.png" width="27.3%" alt="iPhone Duo open — Saved in two columns"></a>
+  <a href="docs/duo-screenshots/5-today-dark-closed.png"><img src="docs/duo-screenshots/5-today-dark-closed.png" width="13.2%" alt="iPhone Duo closed — Today in dark mode"></a>
+</p>
+
+**On Apple Watch** (version 1.1), a companion app shows Today's three quotes
+one per page, with hearts that sync back to the phone, plus a complication
+with a short daily quote for the watch face and Smart Stack:
+
+<p>
+  <a href="docs/watch-screenshots/1-today.png"><img src="docs/watch-screenshots/1-today.png" width="23.5%" alt="Apple Watch — Today's quote"></a>
+  <a href="docs/watch-screenshots/2-saved.png"><img src="docs/watch-screenshots/2-saved.png" width="23.5%" alt="Apple Watch — saving a quote"></a>
+  <a href="docs/watch-screenshots/3-love.png"><img src="docs/watch-screenshots/3-love.png" width="23.5%" alt="Apple Watch — another quote of the day"></a>
+  <a href="docs/watch-screenshots/4-smart-stack.png"><img src="docs/watch-screenshots/4-smart-stack.png" width="23.5%" alt="Apple Watch — Daily Quote widget in the Smart Stack"></a>
 </p>
 
 ---
@@ -50,6 +73,7 @@ subscription model.
 | **Saved** | Favorites with the same filters; defaults to sorting by date added. |
 | **Focus mode** | Full-screen, swipeable quote viewer with looping. Accessible from Today and Saved. Quote text is selectable everywhere except Focus, where it would interfere with the swipe gesture. |
 | **Themes** | Ivory and night themes with native dark-mode integration. |
+| **Apple Watch** | Today's three quotes, one per vertical page, with a heart to save or unsave. Works offline from the bundled quotes. A WidgetKit complication shows a short quote that changes daily. |
 
 ## Architecture
 
@@ -75,6 +99,13 @@ months doesn't see the same five quotes on a loop. This logic was ported
 from the PWA's `utils.js` and was one of the cleaner translations from
 JavaScript to Swift.
 
+**Phone and watch stay in sync over WatchConnectivity.**
+The phone sends the current Today set and saved IDs as application context;
+the watch sends heart changes back as explicit values (not toggles), so a
+message delivered twice does no harm. Until the phone confirms, the watch
+keeps its own pending changes so a heart never flickers back. Model, quotes
+and colours live in a `Shared/` folder compiled into all three targets.
+
 **SwiftUI-first, no UIKit.**
 The whole UI is SwiftUI. I considered UIKit for the swipe gesture in focus
 mode but stayed in SwiftUI using `DragGesture` and a custom paging
@@ -85,27 +116,37 @@ implementation. Worth it for code uniformity.
 - **Language / UI:** Swift 5.10, SwiftUI
 - **Persistence:** SwiftData (iOS 17+) for per-quote state; `@AppStorage`
   for preferences
-- **Min iOS:** 17.6
+- **Sync:** CloudKit for saved quotes across devices; WatchConnectivity
+  between iPhone and Apple Watch
+- **Min OS:** iOS 17.6, watchOS 10
+- **Platforms:** iPhone, iPad, iPhone Duo, Apple Watch, and Apple silicon
+  Macs (Designed for iPad)
 - **Typography:** System serif + SF Pro — no bundled font assets
-- **Build:** Xcode 15+, plain `xcodeproj` (no SPM dependencies; intentionally
+- **Build:** Xcode 26+, plain `xcodeproj` (no SPM dependencies; intentionally
   zero third-party libraries for an app of this scope)
 
 ## Project layout
 
 ```
-FlorenceScovelShinn/
-  Models/         Quote, QuoteUserState, Category
-  Data/           QuoteStore — loads quotes.json, weighted picker
-  Theme/          AppTheme, CategoryColors, Typography, PressableCardStyle
+Shared/           Used by all three targets
+  Quote, Category, CategoryColors, TodayState, QuoteStore, DailyQuotes
+  quotes.json     300+ quotes — single source of truth for content
+FlorenceScovelShinn/   iOS app
+  Models/         QuoteUserState
+  Data/           Duplicate cleanup for iCloud-synced rows
+  Theme/          AppTheme, Typography, Layout, PressableCardStyle
   Root/           RootView, tab navigation
-  Today/          TodayScreen, TodayViewModel, TodayState, SlotPicker
+  Today/          TodayScreen, TodayViewModel, SlotPicker
   Library/        LibraryScreen, LibraryFilters, FilterControls, SearchBar
   Saved/          SavedScreen
   Focus/          FocusMode, FocusPresentation
-  quotes.json     300+ quotes — single source of truth for content
+  Sync/           PhoneSync — talks to the watch
+  Review/         ReviewPrompt — asks for a rating at a good moment
+FlorenceWatch/         watchOS app
+FlorenceWatchWidget/   watch complication and Smart Stack widget
 ```
 
-Roughly 2,000 lines of Swift across 25 files.
+Roughly 3,000 lines of Swift across 37 files.
 
 ## How it was built
 
@@ -122,9 +163,10 @@ in the PWA repo.
 
 ## Build & run
 
-1. Open `FlorenceScovelShinn.xcodeproj` in Xcode 15+
-2. Select an iPhone 15 or newer simulator
-3. ⌘R
+1. Open `FlorenceScovelShinn.xcodeproj` in Xcode 26+
+2. Select an iPhone simulator and press ⌘R
+3. For the watch app, choose the **FlorenceWatch** scheme and a paired
+   Apple Watch simulator
 
 No package dependencies, no signing setup beyond a personal team for local
 runs.
